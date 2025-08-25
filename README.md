@@ -46,17 +46,19 @@ It evaluates results using standard **privacy–utility quality metrics** and pr
 
 ## 📂 Repository Structure
 ```
-.
-├── app/                    # Flask application code
-│   ├── static/             # CSS, JS, images
-│   ├── templates/          # HTML templates (upload.html, results.html)
-│   ├── anonymizer.py       # Core K-anonymization logic
-│   └── metrics.py          # DM, AECS, NCP implementation
-├── data/                   # Sample datasets (Synthea, Insurance)
-├── results/                # Anonymized outputs
-├── Figures/                # Thesis diagrams and plots
-├── requirements.txt        # Dependencies
-└── README.md               # Project documentation
+├── app.py               # Main Flask application
+├── csv/                 # Sample CSV datasets
+│ ├── insurance.csv      # Kaggle Insurance dataset (demographics + charges)
+│ └── patients.csv       # Synthetic Synthea healthcare dataset
+├── kanonymization/      # Core anonymization logic
+│ ├── init.py            # Marks this folder as a Python package
+│ └── kanonymity.py      # Implementation of K-Anonymity (partitioning, generalization, suppression, and metrics)
+├── templates/           # HTML templates for UI
+│ ├── results.html       # Results page (anonymized data + metrics + charts)
+│ └── upload.html        # Upload page (CSV selection + config options)
+├── requirements.txt     # Python dependencies
+├── setup.sh             # Setup script (install/run)
+└── README.md            # Project documentation
 ```
 
 ---
